@@ -146,7 +146,15 @@
       });
   }
 
+  // OpenStreetMap stores 5-digit ZIPs, so reduce a ZIP+4 (e.g. "41048-1234")
+  // to its 5-digit base for the lookup.
+  function zip5(zip) {
+    var digits = (zip || "").replace(/\D/g, "");
+    return digits.length >= 5 ? digits.slice(0, 5) : digits;
+  }
+
   function geocode(addr) {
+    var zip = zip5(addr.zip);
     // Try a structured query first (most precise).
     var structured = new URLSearchParams({
       format: "jsonv2",
@@ -156,13 +164,13 @@
     if (addr.street) structured.set("street", addr.street);
     if (addr.city) structured.set("city", addr.city);
     if (addr.state) structured.set("state", addr.state);
-    if (addr.zip) structured.set("postalcode", addr.zip);
+    if (zip) structured.set("postalcode", zip);
 
     return geocodeOnce(structured)
       .then(function (hit) {
         if (hit) return hit;
         // Fall back to a free-form query if the structured lookup misses.
-        var q = [addr.street, addr.city, addr.state, addr.zip]
+        var q = [addr.street, addr.city, addr.state, zip]
           .filter(Boolean)
           .join(", ");
         // Nominatim rejects a free-form `q` combined with the structured
