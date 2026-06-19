@@ -150,7 +150,7 @@
     // Try a structured query first (most precise).
     var structured = new URLSearchParams({
       format: "jsonv2",
-      country: "US",
+      countrycodes: "us",
       limit: "1",
     });
     if (addr.street) structured.set("street", addr.street);
@@ -165,9 +165,11 @@
         var q = [addr.street, addr.city, addr.state, addr.zip]
           .filter(Boolean)
           .join(", ");
+        // Nominatim rejects a free-form `q` combined with the structured
+        // `country` parameter (400). Use the `countrycodes` filter instead.
         var freeform = new URLSearchParams({
           format: "jsonv2",
-          country: "US",
+          countrycodes: "us",
           limit: "1",
           q: q,
         });
@@ -359,7 +361,7 @@
   // Header names we recognize (matched case-insensitively, ignoring spaces,
   // underscores, dashes, and dots).
   var COLUMN_ALIASES = {
-    name: ["name", "patient", "patientname", "client", "clientname", "fullname"],
+    name: ["name", "nurse", "nursename", "patient", "patientname", "client", "clientname", "fullname"],
     street: ["street", "address", "streetaddress", "addr", "address1", "street1", "line1"],
     city: ["city", "town"],
     state: ["state", "st", "province", "region"],
