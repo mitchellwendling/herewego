@@ -361,7 +361,7 @@
   // Header names we recognize (matched case-insensitively, ignoring spaces,
   // underscores, dashes, and dots).
   var COLUMN_ALIASES = {
-    name: ["name", "patient", "patientname", "client", "clientname", "fullname"],
+    name: ["name", "nurse", "nursename", "patient", "patientname", "client", "clientname", "fullname"],
     street: ["street", "address", "streetaddress", "addr", "address1", "street1", "line1"],
     city: ["city", "town"],
     state: ["state", "st", "province", "region"],

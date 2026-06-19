@@ -42,7 +42,7 @@ ever fails, use Option A instead.
 
 ## How to use it
 
-1. Fill in the **street** and **city** (state defaults to OH; ZIP and patient
+1. Fill in the **street** and **city** (state defaults to OH; ZIP and nurse
    name are optional).
 2. Click **Add to map**. The address is looked up and a pin appears.
 3. Click any item in **Saved locations** to fly to its pin, or the ✕ to remove it.
@@ -63,7 +63,7 @@ spaces/underscores ignored, common synonyms accepted):
 
 | Field | Accepted headers | Required? |
 |-------|------------------|-----------|
-| Patient name | `name`, `patient`, `client` | optional |
+| Nurse name | `name`, `nurse`, `patient`, `client` | optional |
 | Street | `street`, `address`, `address1` | yes* |
 | City | `city`, `town` | yes* |
 | State | `state`, `st` | optional |
@@ -98,7 +98,7 @@ Notes on import behavior:
 
 - All locations are stored in your browser's `localStorage`, **only on this
   device**. Clearing your browser data for this site will erase them.
-- To turn an address into map coordinates, the **address** (not the patient
+- To turn an address into map coordinates, the **address** (not the nurse
   name or notes) is sent to OpenStreetMap's free
   [Nominatim](https://nominatim.org/) geocoding service. Once saved, an address
   is never looked up again.
