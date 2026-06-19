@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Health Visit Map</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Home Health Visit Map</h1>
+    <p class="subtitle">OH &middot; KY &middot; IN tri-state area</p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Add a patient location</h2>
+        <form id="address-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="name">Patient name <span class="optional">(optional)</span></label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jane D." />
+          </div>
+
+          <div class="field">
+            <label for="street">Street address</label>
+            <input type="text" id="street" name="street" placeholder="123 Main St" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field field-grow">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="Cincinnati" required />
+            </div>
+            <div class="field field-state">
+              <label for="state">State</label>
+              <select id="state" name="state">
+                <option value="OH" selected>OH</option>
+                <option value="KY">KY</option>
+                <option value="IN">IN</option>
+              </select>
+            </div>
+            <div class="field field-zip">
+              <label for="zip">ZIP</label>
+              <input
+                type="text"
+                id="zip"
+                name="zip"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="10"
+                placeholder="45202"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="2" placeholder="Visit details, gate code, etc."></textarea>
+          </div>
+
+          <button type="submit">Add to map</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Saved locations</h2>
+          <span id="location-count" class="count"></span>
+        </div>
+        <p id="empty-state" class="empty-state">
+          No locations yet. Add an address above to drop your first pin.
+        </p>
+        <ul id="location-list" class="location-list"></ul>
+      </section>
+
+      <p class="privacy-note">
+        All data is stored only in this browser on this device &mdash; nothing is
+        uploaded to any server. Addresses are sent to OpenStreetMap solely to
+        look up map coordinates.
+      </p>
+    </aside>
+
+    <div id="map" class="map"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
