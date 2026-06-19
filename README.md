@@ -48,6 +48,52 @@ ever fails, use Option A instead.
 3. Click any item in **Saved locations** to fly to its pin, or the ✕ to remove it.
 4. Click a pin to see its name, address, and notes.
 
+## Importing many addresses from a CSV
+
+To add a whole list at once, use the **Import from CSV** card.
+
+1. Click **Sample file** to download a template if you'd like a starting point.
+2. Choose your `.csv` file and click **Import file**.
+3. Each address is looked up and dropped on the map. A progress bar shows how
+   far along it is, and you can **Cancel** at any time (pins added so far are
+   kept).
+
+The file needs a **header row**. Recognized column names (case-insensitive,
+spaces/underscores ignored, common synonyms accepted):
+
+| Field | Accepted headers | Required? |
+|-------|------------------|-----------|
+| Patient name | `name`, `patient`, `client` | optional |
+| Street | `street`, `address`, `address1` | yes* |
+| City | `city`, `town` | yes* |
+| State | `state`, `st` | optional |
+| ZIP | `zip`, `zipcode`, `postal` | optional |
+| Notes | `notes`, `comment`, `description` | optional |
+| Latitude | `lat`, `latitude` | optional |
+| Longitude | `lon`, `lng`, `longitude` | optional |
+
+\* You need **either** `street` + `city` **or** `lat` + `lon`. If you provide
+`lat`/`lon`, that row is placed directly with no address lookup (and no data
+leaves the device for it).
+
+Example:
+
+```csv
+name,street,city,state,zip,notes
+Jane D.,312 Walnut St,Cincinnati,OH,45202,Morning visits
+John S.,2200 Madison Rd,Cincinnati,OH,45208,"Use side door, ring bell"
+```
+
+Notes on import behavior:
+
+- **Rate limit:** the free map service allows one lookup per second, so a large
+  list takes roughly one second per address. You'll be warned before long
+  imports.
+- **Duplicates:** rows whose address (or coordinates) already exist on the map
+  are skipped, so re-importing the same file won't create duplicate pins.
+- Rows missing a usable address or that can't be found are reported as failures
+  in the summary, and the rest still import.
+
 ## Where your data lives
 
 - All locations are stored in your browser's `localStorage`, **only on this
